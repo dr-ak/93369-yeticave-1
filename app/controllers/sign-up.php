@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+require_guest();
+
 $errors = [];
 $user = [];
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $_POST;
 
     $email = trim($user["email"] ?? "");

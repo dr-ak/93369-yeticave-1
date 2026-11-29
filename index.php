@@ -22,4 +22,4 @@ if (array_key_exists($uri, ROUTES)) {
     }
 }
 
-render_404();
+render_error_page(404);

@@ -32,17 +32,14 @@ if (file_exists(APP_PATH . "/config/routes.php")) {
 
 $helpersDir = APP_PATH . "/helpers/";
 if (is_dir($helpersDir)) {
-    foreach (glob($helpersDir . "*.php") as $helperFile) {
+    foreach (glob($helpersDir . "*.php") ?: [] as $helperFile) {
         require_once $helperFile;
     }
 }
 
 $modelsDir = APP_PATH . '/models/';
 if (is_dir($modelsDir)) {
-    foreach (glob($modelsDir . '*.php') as $modelFile) {
+    foreach (glob($modelsDir . '*.php') ?: [] as $modelFile) {
         require_once $modelFile;
     }
 }
-
-
-
