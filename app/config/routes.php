@@ -7,4 +7,6 @@ return [
     "/lot" => "lot.php",
     "/add" => "add.php",
     "/sign-up" => "sign-up.php",
+    "/login" => "login.php",
+    "/logout" => "logout.php",
 ];

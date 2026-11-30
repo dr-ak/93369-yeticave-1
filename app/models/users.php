@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 function is_user_email_exists(string $email): bool
 {
-    $sql = 'SELECT id FROM users WHERE email = ?';
+    $sql = 'SELECT id FROM users WHERE email = ? LIMIT 1';
     $stmt = db_get_prepare_stmt(db_get_link(), $sql, [$email]);
     $rows = db_get_query_result($stmt);
 
@@ -33,4 +33,15 @@ function add_user(array $user_data): int
     mysqli_stmt_close($stmt);
 
     return $new_user_id;
+}
+
+function get_user_by_email(string $email): array | false
+{
+    $sql = 'SELECT * FROM users WHERE email = ? LIMIT 1';
+    $stmt = db_get_prepare_stmt(db_get_link(), $sql, [$email]);
+    $user = db_get_query_result($stmt);
+
+    mysqli_stmt_close($stmt);
+
+    return $user[0] ?? false;
 }

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 $lot_id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
-if(!$lot_id || $lot_id <= 0 || !$lot = get_lot_by_id($lot_id)) {
-    render_404();
+if (!$lot_id || $lot_id <= 0 || !$lot = get_lot_by_id($lot_id)) {
+    render_error_page(404);
 }
 
 $lot["current_bid"] = get_max_bid_by_lot_id($lot_id);
