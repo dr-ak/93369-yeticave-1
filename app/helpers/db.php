@@ -11,7 +11,8 @@ declare(strict_types=1);
  *
  * @return mysqli_stmt Подготовленное выражение
  */
-function db_get_prepare_stmt(mysqli $link, string $sql, array $data = []): mysqli_stmt|false {
+function db_get_prepare_stmt(mysqli $link, string $sql, array $data = []): mysqli_stmt|false
+{
     $stmt = mysqli_prepare($link, $sql);
 
     if ($stmt === false) {
@@ -28,11 +29,9 @@ function db_get_prepare_stmt(mysqli $link, string $sql, array $data = []): mysql
 
             if (is_int($value)) {
                 $type = 'i';
-            }
-            else if (is_string($value)) {
+            } else if (is_string($value)) {
                 $type = 's';
-            }
-            else if (is_double($value)) {
+            } else if (is_double($value)) {
                 $type = 'd';
             }
 
@@ -56,20 +55,18 @@ function db_get_prepare_stmt(mysqli $link, string $sql, array $data = []): mysql
     return $stmt;
 }
 
-function db_get_query_result(mysqli_stmt $stmt, int $mode = MYSQLI_ASSOC): array|false {
+function db_get_query_result(mysqli_stmt $stmt, int $mode = MYSQLI_ASSOC): array
+{
     mysqli_stmt_execute($stmt);
 
     $result = mysqli_stmt_get_result($stmt);
 
-    if ($result) {
-        return mysqli_fetch_all($result, $mode);
-    }
-
-    return false;
+    return $result ? mysqli_fetch_all($result, $mode) : [];
 }
 
 
-function db_get_link(): mysqli {
+function db_get_link(): mysqli
+{
     static $link = null;
 
     if ($link === null) {
@@ -84,5 +81,3 @@ function db_get_link(): mysqli {
 
     return $link;
 }
-
-

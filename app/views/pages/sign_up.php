@@ -9,7 +9,7 @@ echo $nav_list
 
 ?>
 
-<form class="form container <?= empty($errors) ? "" : "form--invalid" ?>" action="/sign-up" method="post" autocomplete="off"> <!-- form
+<form class="form container <?= empty($errors) ? "" : "form--invalid" ?>" action="/sign_up" method="post" autocomplete="off"> <!-- form
 --invalid -->
     <h2>Регистрация нового аккаунта</h2>
     <div class="form__item <?= isset($errors["email"]) ? FORM_ITEM_INVALID_CLASS : "" ?>"> <!-- form__item--invalid -->

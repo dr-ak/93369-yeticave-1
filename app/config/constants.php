@@ -8,3 +8,5 @@ define("HOURS", "hours");
 define("MINS", "mins");
 
 define("FORM_ITEM_INVALID_CLASS", "form__item--invalid");
+
+define("COUNT_LOTS_ON_PAGE", 3);

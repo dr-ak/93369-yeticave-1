@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS lots (
     buyer_id INT DEFAULT NULL,
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT,
     FOREIGN KEY (seller_id) REFERENCES users(id) ON DELETE RESTRICT,
-    FOREIGN KEY (buyer_id) REFERENCES users(id) ON DELETE RESTRICT
+    FOREIGN KEY (buyer_id) REFERENCES users(id) ON DELETE RESTRICT,
+    FULLTEXT KEY lot_search (title, description)
 );
 
 CREATE TABLE IF NOT EXISTS bids (
