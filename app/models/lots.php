@@ -5,9 +5,10 @@ declare(strict_types=1);
 function get_fresh_lots(): array
 {
     $sql = "SELECT lots.id, title, image_url, start_price, expiry_date, name AS category_name
-        FROM lots
-        JOIN categories ON lots.category_id = categories.id
-        WHERE expiry_date > ?";
+            FROM lots
+            JOIN categories ON lots.category_id = categories.id
+            WHERE expiry_date > ?
+            ORDER BY lots.id DESC";
 
     $stmt = db_get_prepare_stmt(db_get_link(), $sql, [date('Y-m-d H:i:s')]);
     $lots_list = db_get_query_result($stmt);
@@ -19,10 +20,10 @@ function get_fresh_lots(): array
 
 function get_lot_by_id(int $id): array
 {
-    $sql = "SELECT title, image_url, start_price, description, expiry_date, name AS category_name
-    FROM lots
-    JOIN categories ON lots.category_id = categories.id
-    WHERE lots.id = ?";
+    $sql = "SELECT lots.id, title, image_url, start_price, bid_step, seller_id, description, expiry_date, name AS category_name
+            FROM lots
+            JOIN categories ON lots.category_id = categories.id
+            WHERE lots.id = ?";
 
     $stmt = db_get_prepare_stmt(db_get_link(), $sql, [$id]);
     $result = db_get_query_result($stmt);
@@ -32,6 +33,7 @@ function get_lot_by_id(int $id): array
 
     return $lot;
 }
+
 
 function add_lot(array $lot_data): int
 {
@@ -87,3 +89,36 @@ function search_lots(string $query, int $limit, int $offset): array
 
     return $lots_list;
 }
+
+function count_lots_by_category(int $category_id): int
+{
+    $sql = "SELECT COUNT(*) AS cnt
+            FROM lots
+            WHERE expiry_date > ? AND category_id = ?";
+
+    $stmt = db_get_prepare_stmt(db_get_link(), $sql, [date('Y-m-d H:i:s'), $category_id]);
+    $result = db_get_query_result($stmt);
+    $row = reset($result) ?: [];
+
+    mysqli_stmt_close($stmt);
+
+    return (int)($row['cnt'] ?? 0);
+}
+
+function get_lots_by_category(int $category_id, int $limit, int $offset): array
+{
+    $sql = "SELECT lots.id, title, image_url, start_price, expiry_date, name AS category_name
+            FROM lots
+            JOIN categories ON lots.category_id = categories.id
+            WHERE expiry_date > ? AND category_id = ?
+            ORDER BY lots.created_at DESC, lots.id DESC
+            LIMIT ? OFFSET ?";
+
+    $stmt = db_get_prepare_stmt(db_get_link(), $sql, [date('Y-m-d H:i:s'), $category_id, $limit, $offset]);
+    $lots_list = db_get_query_result($stmt);
+
+    mysqli_stmt_close($stmt);
+
+    return $lots_list;
+}
+

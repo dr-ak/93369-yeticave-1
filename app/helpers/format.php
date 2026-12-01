@@ -59,3 +59,30 @@ function get_noun_plural_form (int $number, string $one, string $two, string $ma
             return $many;
     }
 }
+
+function format_bid_time(string $date): string
+{
+    $timestamp = strtotime($date);
+    $diff = time() - $timestamp;
+
+    if ($diff < 60) {
+        return "Только что";
+    }
+
+    if ($diff < 3600) {
+        $minutes = (int)floor($diff / 60);
+        return $minutes . " " . get_noun_plural_form($minutes, "минуту", "минуты", "минут") . " назад";
+    }
+
+    if ($diff < 86400) {
+        $hours = (int)floor($diff / 3600);
+        return $hours . " " . get_noun_plural_form($hours, "час", "часа", "часов") . " назад";
+    }
+
+    if (date("Y-m-d", $timestamp) === date("Y-m-d", strtotime("-1 day"))) {
+        return "Вчера в " . date("H:i", $timestamp);
+    }
+
+    return date("d.m.y в H:i", $timestamp);
+}
+

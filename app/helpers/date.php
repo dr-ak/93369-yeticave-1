@@ -26,7 +26,7 @@ function is_date_valid(string $date) : bool {
 
 function get_time_remiaining(string $expiry_date): array
 {
-    $sec_diff = strtotime($expiry_date) - time();
+    $sec_diff = max(0, strtotime($expiry_date) - time());
 
     return [
         HOURS   => intdiv($sec_diff, HOUR_IN_SECS),

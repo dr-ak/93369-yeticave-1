@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     $category_id = (int)($lot["category"] ?? 0);
-    if (!in_array($category_id, array_column($categories, "id"))) {
+    if (!in_array($category_id, array_column($categories, "id"), true)) {
         $errors["category"] = FORM_ITEM_INVALID_CLASS;
     }
 
@@ -63,6 +63,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $file_path = "uploads/" . $file_name;
 
         $upload_dir = __DIR__ . "/../../uploads/";
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0775, true);
+        }
         move_uploaded_file($tmp_file_name, $upload_dir . $file_name);
 
         $new_lot_id = add_lot([
@@ -73,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             "bid_step" => $bid_step,
             "expiry_date" => $expiry_date,
             "category_id" => $category_id,
-            "seller_id" => 1,
+            "seller_id" => (int)$_SESSION["user"]["id"],
         ]);
 
         header("Location: /lot?id=" . $new_lot_id);
