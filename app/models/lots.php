@@ -59,17 +59,30 @@ function add_lot(array $lot_data): int
     return $new_lot_id;
 }
 
-function search_lots(string $query): array
+function count_search_lots(string $query): int
+{
+    $sql = "SELECT COUNT(*) AS cnt
+            FROM lots
+            WHERE expiry_date > ? AND MATCH(title, description) AGAINST(?)";
+
+    $stmt = db_get_prepare_stmt(db_get_link(), $sql, [date("Y-m-d H:i:s"), $query]);
+    $result = db_get_query_result($stmt);
+    mysqli_stmt_close($stmt);
+
+    return (int)($result[0]["cnt"] ?? 0);
+}
+
+function search_lots(string $query, int $limit, int $offset): array
 {
     $sql = "SELECT lots.id, title, image_url, start_price, expiry_date, name AS category_name
             FROM lots
             JOIN categories ON lots.category_id = categories.id
-            WHERE expiry_date > NOW() AND MATCH(title, description) AGAINST(?)
-            ORDER BY lots.id DESC";
+            WHERE expiry_date > ? AND MATCH(title, description) AGAINST(?)
+            ORDER BY lots.id DESC
+            LIMIT ? OFFSET ?";
 
-    $stmt = db_get_prepare_stmt(db_get_link(), $sql, [$query]);
+    $stmt = db_get_prepare_stmt(db_get_link(), $sql, [date("Y-m-d H:i:s"), $query, $limit, $offset]);
     $lots_list = db_get_query_result($stmt);
-
     mysqli_stmt_close($stmt);
 
     return $lots_list;

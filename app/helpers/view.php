@@ -39,3 +39,30 @@ function render_error_page(int $err): void
     print($layout);
     exit;
 }
+
+function get_pagination_items(int $current_page, int $pages_count, int $max_items = 7): array
+{
+    if ($pages_count <= 1) {
+        return [];
+    }
+
+    if ($pages_count <= $max_items) {
+        return range(1, $pages_count);
+    }
+
+    $max_items = max(5, $max_items);
+
+    if ($current_page <= $max_items - 3) {
+        return [...range(1, $max_items - 2), '...', $pages_count];
+    }
+
+    if ($current_page >= $pages_count - ($max_items - 4)) {
+        return [1, '...', ...range($pages_count - ($max_items - 3), $pages_count)];
+    }
+
+    $middle_count = $max_items - 4;
+    $left = $current_page - (int)floor(($middle_count - 1) / 2);
+    $right = $left + $middle_count - 1;
+
+    return [1, '...', ...range($left, $right), '...', $pages_count];
+}
