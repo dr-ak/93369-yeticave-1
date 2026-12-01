@@ -35,7 +35,7 @@ function add_user(array $user_data): int
     return $new_user_id;
 }
 
-function get_user_by_email(string $email): array | false
+function get_user_by_email(string $email): array
 {
     $sql = 'SELECT * FROM users WHERE email = ? LIMIT 1';
     $stmt = db_get_prepare_stmt(db_get_link(), $sql, [$email]);
@@ -43,5 +43,5 @@ function get_user_by_email(string $email): array | false
 
     mysqli_stmt_close($stmt);
 
-    return $user[0] ?? false;
+    return $user[0] ?? [];
 }

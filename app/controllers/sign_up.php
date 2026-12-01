@@ -54,7 +54,7 @@ $categories = get_categories();
 $nav_list = include_template("templates/nav_list.php", compact("categories"));
 $title = "Регистрация нового аккаунта";
 
-$content = include_template("pages/sign-up.php", compact("categories", "nav_list", "user", "errors"));
+$content = include_template("pages/sign_up.php", compact("categories", "nav_list", "user", "errors"));
 
 $layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list"));
 print($layout);
