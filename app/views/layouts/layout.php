@@ -43,7 +43,7 @@
                     <?php if (is_auth()): ?>
                         <div class="user-menu__logged">
                             <p><?= esc(get_auth_user()["name"]) ?></p>
-                            <a class="user-menu__bets" href="pages/my-bets.html">Мои ставки</a>
+                            <a class="user-menu__bets" href="/my_bets">Мои ставки</a>
                             <a class="user-menu__logout" href="/logout">Выход</a>
                         </div>
                     <?php else: ?>

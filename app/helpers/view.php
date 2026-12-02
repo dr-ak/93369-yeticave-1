@@ -66,3 +66,27 @@ function get_pagination_items(int $current_page, int $pages_count, int $max_item
 
     return [1, '...', ...range($left, $right), '...', $pages_count];
 }
+
+function get_pagination(int $total_items, int $page_items, string $base_url, array $query_params = []): array
+{
+    $pages_count = (int)ceil($total_items / $page_items);
+    $current_page = max(1, (int)($_GET["page"] ?? 1));
+
+    if ($pages_count > 0 && $current_page > $pages_count) {
+        $current_page = $pages_count;
+    }
+
+    $offset = ($current_page - 1) * $page_items;
+    $pages = get_pagination_items($current_page, $pages_count, 7);
+
+    $html = include_template("templates/pagination.php", [
+        "pages" => $pages,
+        "pages_count" => $pages_count,
+        "current_page" => $current_page,
+        "base_url" => $base_url,
+        "query_params" => $query_params,
+    ]);
+
+    return [$offset, $html];
+}
+

@@ -7,6 +7,7 @@
 echo $nav_list;
 
 ?>
+
 <div class="container">
     <?= $lots_list ?>
     <?= $pagination ?>
