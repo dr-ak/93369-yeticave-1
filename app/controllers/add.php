@@ -91,5 +91,4 @@ $content = include_template("pages/add.php", compact("categories", "nav_list", "
 $styles = ["/css/flatpickr.min.css"];
 $scripts = ["/flatpickr.js", "/script.js"];
 
-$layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list", "styles", "scripts"));
-print($layout);
+render_page($content, $title, compact("styles", "scripts", "nav_list"));

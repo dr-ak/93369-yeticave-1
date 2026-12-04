@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-return [
+define('ROUTES', [
     "/" => "home.php",
     "/lot" => "lot.php",
     "/add" => "add.php",
@@ -10,6 +10,6 @@ return [
     "/login" => "login.php",
     "/logout" => "logout.php",
     "/search" => "search.php",
-    "/my_bets" => "my_bets.php",
+    "/my_bids" => "my_bids.php",
     "/all_lots" => "all_lots.php",
-];
+]);

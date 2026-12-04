@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../vendor/autoload.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -11,35 +13,29 @@ ini_set('display_errors', 1);
 
 define("APP_PATH", __DIR__);
 
-if (file_exists(APP_PATH . "/config/db.php")) {
-    $db_conf = require APP_PATH . "/config/db.php";
-    define("DB_CONFIG", $db_conf);
-} else {
-    die("Critical error: Configuration db file not found");
+$required_configs = [
+    APP_PATH . '/config/db.php',
+    APP_PATH . '/config/constants.php',
+    APP_PATH . '/config/routes.php',
+];
+
+foreach ($required_configs as $config_file) {
+    if (!file_exists($config_file)) {
+        die("Critical error: Configuration file {$config_file} not found");
+    }
+    require_once $config_file;
 }
 
-if (file_exists(APP_PATH . "/config/constants.php")) {
-    require_once APP_PATH . "/config/constants.php";
-} else {
-    die("Critical error: Global const file not found");
-}
+function require_dir(string $dir): void
+{
+    if (!is_dir($dir)) {
+        return;
+    }
 
-if (file_exists(APP_PATH . "/config/routes.php")) {
-    define("ROUTES", require APP_PATH . "/config/routes.php");
-} else {
-    die("Critical error: Routes configuration file not found");
-}
-
-$helpersDir = APP_PATH . "/helpers/";
-if (is_dir($helpersDir)) {
-    foreach (glob($helpersDir . "*.php") ?: [] as $helperFile) {
-        require_once $helperFile;
+    foreach (glob(rtrim($dir, '/') . '/*.php') ?: [] as $file) {
+        require_once $file;
     }
 }
 
-$modelsDir = APP_PATH . '/models/';
-if (is_dir($modelsDir)) {
-    foreach (glob($modelsDir . '*.php') ?: [] as $modelFile) {
-        require_once $modelFile;
-    }
-}
+require_dir(APP_PATH . '/helpers');
+require_dir(APP_PATH . '/models');

@@ -13,8 +13,6 @@ $categories = get_categories();
 
 $nav_list = include_template("templates/nav_list.php", compact("categories"));
 $title = "Мои ставки";
-$content = include_template("pages/my_bets.php", compact("nav_list", "bids", "user_id"));
+$content = include_template("pages/my_bids.php", compact("nav_list", "bids", "user_id"));
 
-$layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list"));
-
-print($layout);
+render_page($content, $title, compact("nav_list"));

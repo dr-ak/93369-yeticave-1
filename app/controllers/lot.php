@@ -51,7 +51,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         header("Location: /lot?id=" . $lot_id);
         exit;
     }
-
 }
 
 $categories = get_categories();
@@ -61,5 +60,4 @@ $lot["remaining_time"] = include_template("templates/remaining_time.php", $lot);
 $content = include_template("pages/lot.php", $lot);
 $title = $lot["title"];
 
-$layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list"));
-print($layout);
+render_page($content, $title, compact("nav_list"));

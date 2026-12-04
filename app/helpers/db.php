@@ -55,13 +55,38 @@ function db_get_prepare_stmt(mysqli $link, string $sql, array $data = []): mysql
     return $stmt;
 }
 
-function db_get_query_result(mysqli_stmt $stmt, int $mode = MYSQLI_ASSOC): array
+function db_get_query_result(string $sql, array $data = []): array
 {
+    $stmt = db_get_prepare_stmt(db_get_link(), $sql, $data);
+
     mysqli_stmt_execute($stmt);
 
     $result = mysqli_stmt_get_result($stmt);
+    mysqli_stmt_close($stmt);
 
-    return $result ? mysqli_fetch_all($result, $mode) : [];
+    return $result ? mysqli_fetch_all($result, MYSQLI_ASSOC) : [];
+}
+
+
+
+function db_inc_query_result(string $sql, array $data = []): int
+{
+    $link = db_get_link();
+    $stmt = db_get_prepare_stmt($link, $sql, $data);
+    mysqli_stmt_execute($stmt);
+    $new_lot_id = (int)mysqli_insert_id($link);
+
+    mysqli_stmt_close($stmt);
+    return $new_lot_id;
+}
+
+function db_upd_query_result(string $sql, array $data = []): bool
+{
+    $stmt = db_get_prepare_stmt(db_get_link(), $sql, $data);
+    $result = mysqli_stmt_execute($stmt);
+
+    mysqli_stmt_close($stmt);
+    return $result;
 }
 
 

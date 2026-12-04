@@ -42,5 +42,4 @@ $title = "Вход";
 
 $content = include_template("pages/login.php", compact("categories", "nav_list", "login_data", "errors"));
 
-$layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list"));
-print($layout);
+render_page($content, $title, compact("nav_list"));

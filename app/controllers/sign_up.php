@@ -56,5 +56,4 @@ $title = "Регистрация нового аккаунта";
 
 $content = include_template("pages/sign_up.php", compact("categories", "nav_list", "user", "errors"));
 
-$layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list"));
-print($layout);
+render_page($content, $title, compact("nav_list"));

@@ -26,6 +26,29 @@ function include_template(string $name, array $data = []): string
     return $result;
 }
 
+function render_page(string $content, string $title, array $options = []): void
+{
+    $nav_list = $options["nav_list"] ?? include_template("templates/nav_list.php", [
+        "categories" => $options["categories"] ?? get_categories(),
+    ]);
+
+    $defaults = [
+        "container" => "",
+        "styles" => [],
+        "scripts" => [],
+    ];
+
+    $layout_data = array_merge(
+        $defaults,
+        compact("title", "content", "nav_list"),
+        $options
+    );
+
+    $layout = include_template("layouts/layout.php", $layout_data);
+
+    print($layout);
+}
+
 function render_error_page(int $err): void
 {
     http_response_code($err);
@@ -34,9 +57,7 @@ function render_error_page(int $err): void
     $categories = get_categories();
     $nav_list = include_template("templates/nav_list.php", compact("categories"));
     $content = include_template("errors/" . $error . ".php", compact("nav_list"));
-    $layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list"));
-
-    print($layout);
+    render_page($content, $title, compact("nav_list"));
     exit;
 }
 
@@ -89,4 +110,3 @@ function get_pagination(int $total_items, int $page_items, string $base_url, arr
 
     return [$offset, $html];
 }
-

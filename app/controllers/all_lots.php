@@ -20,8 +20,6 @@ $lots = $total_items > 0 ? get_lots_by_category($category_id, COUNT_LOTS_ON_PAGE
 $title = "Все лоты в категории «" . $current_category["name"] . "»";
 $lots_list = include_template("templates/lots_list.php", compact("title", "lots"));
 $nav_list = include_template("templates/nav_list.php", compact("categories", "category_id"));
-
 $content = include_template("pages/catalog.php", compact("nav_list", "lots_list", "pagination"));
-$layout = include_template("layouts/layout.php", compact("title", "content", "categories", "nav_list"));
 
-print($layout);
+render_page($content, $title, compact("nav_list"));
