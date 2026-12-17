@@ -3,8 +3,8 @@
 
 Требования
 
-• Git
-• Docker и Docker Compose
+* Git
+* Docker и Docker Compose
 
 Шаги установки
 
