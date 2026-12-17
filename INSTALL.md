@@ -21,7 +21,6 @@ sudo chown -R 82:82 uploads
 ```bash
 docker compose up -d --build
 ```
-Используйте код с осторожностью.
 4. Установите зависимости PHP:bash
 ```bash
 docker compose exec php composer install
