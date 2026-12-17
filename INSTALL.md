@@ -27,8 +27,8 @@ docker compose exec php composer install
 ```
 5. Создайте таблицы и наполните базу данных:bash
 ```bash
-docker compose exec -T db mysql -uroot -pmy_secret_password < schema.sql
-docker compose exec -T db mysql -uroot -pmy_secret_password yeti_cave_db < queries.sql
+docker compose exec -T db mysql --default-character-set=utf8mb4 -uroot -pmy_secret_password < schema.sql
+docker compose exec -T db mysql --default-character-set=utf8mb4 -uroot -pmy_secret_password yeti_cave_db < queries.sql
 ```
 6. Откройте проект в браузере:
 ```bash
