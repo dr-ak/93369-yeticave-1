@@ -38,11 +38,11 @@ http://localhost
 
 База данных (MySQL 8.0)
 
-• Хост: db (внутри Docker) / 127.0.0.1 (снаружи)
-• Порт: 3306
-• База данных: yeti_cave_db
-• Пользователь: root
-• Пароль: my_secret_password
+* Хост: db (внутри Docker) / 127.0.0.1 (снаружи)
+* Порт: 3306
+* База данных: yeti_cave_db
+* Пользователь: root
+* Пароль: my_secret_password
 
 Остановка
 
