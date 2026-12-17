@@ -9,24 +9,32 @@
 Шаги установки
 
 1. Клонируйте репозиторий и перейдите в папку проекта:bash
-git clone <URL_репозитория>
-cd <папка_проекта>
-Используйте код с осторожностью.
+```bash
+git clone git@github.com:dr-ak/93369-yeticave-1.git
+cd 93369-yeticave-1
+```
 2. Выдайте права на папку для загрузки изображений (только для Linux):bash
+```bash
 sudo chown -R 82:82 uploads
-Используйте код с осторожностью.
+```
 3. Соберите и запустите контейнеры:bash
+```bash
 docker compose up -d --build
+```
 Используйте код с осторожностью.
 4. Установите зависимости PHP:bash
+```bash
 docker compose exec php composer install
-Используйте код с осторожностью.
+```
 5. Создайте таблицы и наполните базу данных:bash
+```bash
 docker compose exec -T db mysql -uroot -pmy_secret_password < schema.sql
 docker compose exec -T db mysql -uroot -pmy_secret_password yeti_cave_db < queries.sql
-Используйте код с осторожностью.
+```
 6. Откройте проект в браузере:
+```bash
 http://localhost
+```
 
 База данных (MySQL 8.0)
 
@@ -38,6 +46,6 @@ http://localhost
 
 Остановка
 
-bash
+```bash
 docker compose down
-Используйте код с осторожностью.
+```
